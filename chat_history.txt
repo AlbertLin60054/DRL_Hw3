@@ -1,0 +1,41 @@
+# GridWorld DQN 專案實作對話紀錄 (HW3)
+
+## 1. 專案啟動與環境設定
+- **用戶請求**: 如何實作 GridWorld 的三種初始化模式 (static, player, random)?
+- **實作內容**: 從《Deep Reinforcement Learning in Action》提取核心代碼，建立了 `GridBoard.py` 與 `Gridworld.py`。
+- **模式說明**:
+  - `static`: 固定配置 P(0,3), Goal(0,0), Pit(0,1), Wall(1,1)。
+  - `player`: 僅玩家隨機起始。
+  - `random`: 所有物件位置皆隨機。
+
+## 2. HW3-1: Naive DQN (Static Mode)
+- **實作核心**: 建立了 `naive_dqn.py`。
+- **關鍵技術**: Experience Replay Buffer (經驗回放池)。
+- **原理教學**: 透過隨機抽樣過去的經驗 $(s, a, r, s')$，打破數據間的相關性，使神經網路訓練更穩定。
+- **報告重點**: 解釋 Epsilon-greedy 策略如何平衡探索與利用，以及 MSE Loss 的用途。
+
+## 3. HW3-2: Double & Dueling DQN (Player Mode)
+- **Double DQN (`double_dqn.py`)**: 引入 Target Network，將「動作選擇」與「價值評估」解耦，解決 Q 值過度估計 (Overestimation) 的缺陷。
+- **Dueling DQN (`dueling_dqn.py`)**: 將網路拆分為 Value 流 (狀態價值) 與 Advantage 流 (動作優勢)，這在隨機起點環境下能更有效學習狀態特徵。
+- **報告重點**: 比較兩者在 `player` 模式下的收斂穩定度。
+
+## 4. HW3-3: PyTorch Lightning 與訓練技巧 (Random Mode)
+- **框架轉換**: 使用 `pytorch_lightning` 重新封裝模型。
+- **訓練技巧整合**:
+  - **Gradient Clipping**: 防止隨機模式下的梯度爆炸。
+  - **Learning Rate Scheduler**: 使用 `StepLR` 隨訓練進行自動調降學習率，優化後期收斂。
+- **報告重點**: 說明框架封裝的優勢，以及這些技巧如何幫助 AI 征服全隨機地圖。
+
+## 5. HW3-4: Rainbow DQN (Ultimate Bonus)
+- **深度分析**: Rainbow DQN 整合了 7 種技術。本實驗實作了「Rainbow-Lite」版本。
+- **核心組件**:
+  - **Multi-step Learning (N=3)**: 讓獎勵訊號更快傳遞。
+  - **Prioritized Experience Replay (PER)**: 重視 TD-error 較大的關鍵樣本，提升稀有成功經驗的利用率。
+- **報告重點**: 分析組件間的綜效 (Synergy)。
+
+## 6. 專案總結
+- 生成了 `README.md` 介紹專案結構。
+- 完整實作了從基礎 DQN 到頂尖整合型演算法的所有代碼。
+
+---
+*紀錄結束日期: 2026-05-13*
